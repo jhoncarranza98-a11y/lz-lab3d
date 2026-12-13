@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LZ_LAB3D | Impresión 3D, Repuestos y Modelado en Pamplona</title>
+  <meta name="description" content="Laboratorio de impresión 3D y modelado en Pamplona, Norte de Santander. Figuras coleccionables, repuestos mecánicos y prototipos de ingeniería bajo pedido." />
+  <meta name="keywords" content="impresion 3d pamplona, LZ_LAB3D, figuras 3d pamplona, repuestos 3d, modelado 3d unipamplona" />
+  <meta name="author" content="LZ_LAB3D" />
+
+  <!-- Tipografías: Montserrat e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            acero: '#0F172A',
+            naranja: '#F97316',
+            cian: '#06B6D4',
+            maquinaria: '#F1F5F9',
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; color: #0F172A; }
+    h1, h2, h3, h4, .font-brand { font-family: 'Montserrat', sans-serif; }
+  </style>
+</head>
+<body class="bg-white text-acero antialiased">
+
+  <!-- BANNER DE CAMPAÑA VISIBLE -->
+  <div class="bg-naranja text-white text-center py-2.5 px-4 text-xs sm:text-sm font-semibold tracking-wide">
+    🚀 TEMPORADA DE PROYECTOS UNIPAMPLONA Y MANTENIMIENTO MECÁNICO: <span class="underline">15% DE DESCUENTO</span> — USA EL CÓDIGO: <span class="bg-acero text-white px-2 py-0.5 rounded font-mono ml-1">UNIPAMPLONA15</span>
+  </div>
+
+  <!-- ENCABEZADO Y NAVEGACIÓN -->
+  <header class="sticky top-0 z-40 bg-acero text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-24">
+        <!-- Logotipo Oficial LZ_LAB3D -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="relative w-16 h-16 rounded-lg overflow-hidden border border-naranja/50 bg-slate-950 flex items-center justify-center">
+            <img
+              src="./img/logo.jpg"
+              alt="Logo LZ_LAB3D"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null; this.src='https://images.squarespace-cdn.com/content/v1/66735e05697669527ec3ef00/8d893796-0158-469b-b4a1-067756f14064/dragon-isometric-3d.jpg';"
+            >
+          </div>
+          <div>
+            <span class="font-brand font-extrabold text-xl sm:text-2xl tracking-tight text-white">LZ_LAB<span class="text-naranja">3D</span></span>
+            <p class="text-[9px] text-cian uppercase tracking-widest font-semibold">Impresiones 3D y Modelado</p>
+          </div>
+        </a>
+
+        <!-- Menú de navegación -->
+        <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
+          <a href="#inicio" class="hover:text-naranja transition">Inicio</a>
+          <a href="#quienes-somos" class="hover:text-naranja transition">Quiénes somos</a>
+          <a href="#productos" class="hover:text-naranja transition">Productos y servicios</a>
+          <a href="#blog" class="hover:text-naranja transition">Blog</a>
+          <a href="#contacto" class="hover:text-naranja transition">Contacto</a>
+        </nav>
+
+        <!-- Carrito + Botón WhatsApp -->
+        <div class="flex items-center gap-3">
+          <button onclick="toggleCart()" class="relative bg-naranja hover:bg-orange-600 text-white px-3.5 py-2 rounded-lg font-semibold text-sm flex items-center gap-2 transition shadow">
+            <span>🛒 Carrito</span>
+            <span id="cart-count" class="bg-acero text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+          <a href="https://wa.me/573224652613?text=Hola%20LZ_LAB3D,%20vengo%20desde%20la%20p%C3%A1gina%20web%20y%20quiero%20cotizar%20una%20impresi%C3%B3n%203D" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white px-3.5 py-2 rounded-lg font-semibold text-sm transition">
+            <span>💬 Cotizar</span>
+          </a>
+          <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden p-2 rounded-lg bg-slate-800 text-white" aria-label="Abrir menú móvil">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 px-4 pt-2 pb-4 space-y-2 border-t border-slate-800 text-sm">
+      <a href="#inicio" class="block py-2 hover:text-naranja">Inicio</a>
+      <a href="#quienes-somos" class="block py-2 hover:text-naranja">Quiénes somos</a>
+      <a href="#productos" class="block py-2 hover:text-naranja">Productos y servicios</a>
+      <a href="#blog" class="block py-2 hover:text-naranja">Blog</a>
+      <a href="#contacto" class="block py-2 hover:text-naranja">Contacto</a>
+    </div>
+  </header>
+
+  <!-- SECCIÓN 1: INICIO -->
+  <section id="inicio" class="bg-acero text-white py-16 lg:py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-block bg-slate-800 text-cian border border-cian/40 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4">
+          Precisión capa a capa, soluciones a tu medida
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-6">
+          Materializamos tus ideas y <span class="text-naranja">repuestos en Pamplona</span> | LZ_LAB3D
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed">
+          Especialistas en manufactura aditiva FDM/SLA en Pamplona. Impresión de figuras coleccionables, prototipos de ingeniería, repuestos mecánicos y modelado CAD 3D personalizado.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#productos" class="bg-naranja hover:bg-orange-600 text-white font-bold px-6 py-3.5 rounded-lg transition shadow-lg">
+            Explorar Catálogo
+          </a>
+          <a href="https://wa.me/573224652613?text=Hola%20LZ_LAB3D,%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener noreferrer" class="bg-transparent border-2 border-cian text-cian hover:bg-cian hover:text-acero font-bold px-6 py-3.5 rounded-lg transition flex items-center gap-2">
+            Cotizar por WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Video de Impresión 3D -->
+      <div class="bg-slate-900 p-3 rounded-2xl border border-slate-700 shadow-2xl">
+        <div class="aspect-video rounded-xl overflow-hidden bg-black relative">
+          <video class="w-full h-full object-cover" controls autoplay muted loop poster="https://images.pexels.com/photos/3862632/pexels-photo-3862632.jpeg?auto=compress&cs=tinysrgb&w=800">
+            <source src="https://videos.pexels.com/video-files/3196062/3196062-uhd_2560_1440_25fps.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="text-xs text-slate-400 mt-2.5 text-center">
+          Demostración de manufactura aditiva de precisión en LZ_LAB3D.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: QUIÉNES SOMOS -->
+  <section id="quienes-somos" class="py-16 bg-maquinaria">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-naranja font-bold uppercase text-xs tracking-widest">Nuestra Filosofía</span>
+        <h2 class="text-3xl font-extrabold text-acero mt-2">Ingeniería, Modelado y Arte 3D en Pamplona</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          LZ_LAB3D surge como respuesta a la necesidad de manufactura aditiva técnica y artística en Pamplona, Norte de Santander. Unimos modelado CAD e impresión 3D de alta definición.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-7 rounded-2xl shadow-sm border-t-4 border-naranja">
+          <h3 class="font-bold text-xl mb-3 text-acero">Misión</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Ofrecer soluciones integrales de impresión 3D y modelado tridimensional en Pamplona, fabricando desde figuras coleccionables de alta fidelidad hasta prototipos y repuestos mecánicos funcionales con entrega ágil.
+          </p>
+        </div>
+
+        <div class="bg-white p-7 rounded-2xl shadow-sm border-t-4 border-cian">
+          <h3 class="font-bold text-xl mb-3 text-acero">Visión (2027)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Consolidarse como el taller y laboratorio de fabricación aditiva de referencia en la provincia de Pamplona hacia diciembre de 2027, destacado por calidad, rapidez y catálogo diverso.
+          </p>
+        </div>
+
+        <div class="bg-white p-7 rounded-2xl shadow-sm border-t-4 border-acero">
+          <h3 class="font-bold text-xl mb-3 text-acero">Valores</h3>
+          <ul class="text-sm text-slate-600 space-y-2">
+            <li><strong class="text-acero">• Precisión:</strong> Acabados detallados y tolerancias exactas.</li>
+            <li><strong class="text-acero">• Innovación:</strong> Nuevos materiales y geometrías complejas.</li>
+            <li><strong class="text-acero">• Compromiso:</strong> Entregas a tiempo para estudiantes y talleres.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: PRODUCTOS Y SERVICIOS -->
+  <section id="productos" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-naranja font-bold uppercase text-xs tracking-widest">Catálogo LZ_LAB3D</span>
+        <h2 class="text-3xl font-extrabold text-acero mt-1">Nuestros Productos y Diseños 3D</h2>
+        <p class="text-slate-600 text-sm mt-2">Explora nuestras piezas listas y servicios bajo pedido (Precios entre $40.000 y $80.000 COP).</p>
+      </div>
+
+      <!-- Productos dinámicos -->
+      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: BLOG -->
+  <section id="blog" class="py-16 bg-maquinaria">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-cian font-bold uppercase text-xs tracking-widest bg-acero px-3 py-1 rounded-full">Conocimiento Técnico</span>
+        <h2 class="text-3xl font-extrabold text-acero mt-3">Blog de Manufactura y Diseño 3D</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <img src="https://images.pexels.com/photos/8566472/pexels-photo-8566472.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Materiales" class="w-full h-52 object-cover">
+            <div class="p-6">
+              <span class="text-xs font-bold text-naranja uppercase">Guía de Materiales • 4 min lectura</span>
+              <h3 class="text-xl font-bold text-acero mt-2 mb-3">¿PLA, PETG o ABS? Cómo elegir el material ideal para tu pieza 3D</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Conoce las diferencias térmicas y mecánicas entre los filamentos para asegurar que tus figuras o repuestos resistan el uso diario en Pamplona...
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openArticle(1)" class="text-naranja font-bold text-sm hover:underline">Leer artículo completo →</button>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <img src="https://images.pexels.com/photos/3862632/pexels-photo-3862632.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Modelado" class="w-full h-52 object-cover">
+            <div class="p-6">
+              <span class="text-xs font-bold text-cian bg-acero px-2 py-0.5 rounded uppercase">Caso Práctico • 5 min lectura</span>
+              <h3 class="text-xl font-bold text-acero mt-2 mb-3">Modelado de precisión: Del boceto a la pieza física final</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Cómo la ingeniería inversa y el escaneo o medición con calibrador devuelven a la vida piezas complejas y figuras coleccionables personalizadas...
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openArticle(2)" class="text-naranja font-bold text-sm hover:underline">Leer artículo completo →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: CONTACTO -->
+  <section id="contacto" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
+      <div>
+        <span class="text-naranja font-bold uppercase text-xs tracking-widest">Contacto Directo</span>
+        <h2 class="text-3xl font-extrabold text-acero mt-1 mb-4">Cotiza con LZ_LAB3D</h2>
+        <p class="text-sm text-slate-600 mb-6">
+          Escríbenos directamente o visítanos para tus proyectos universitarios, repuestos mecánicos o figuras 3D personalizadas en Pamplona.
+        </p>
+
+        <div class="space-y-4 text-sm bg-maquinaria p-6 rounded-2xl">
+          <p><strong>📍 Ubicación:</strong> Zona Universitaria / Pamplona, Norte de Santander.</p>
+          <p><strong>🕒 Horario:</strong> Lunes a Sábado de 8:00 a.m. a 7:00 p.m.</p>
+          <p><strong>📲 Redes y Contacto Oficial:</strong></p>
+          <div class="flex flex-col gap-3 pt-1">
+            <a href="https://wa.me/573224652613?text=Hola%20LZ_LAB3D,%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-2">
+              🟢 WhatsApp: +57 322 4652613
+            </a>
+            <a href="https://www.instagram.com/lz_lab3d?cnvx=MWpmY2tjYXVyNGw0bQ%3D%3D" target="_blank" rel="noopener noreferrer" class="bg-pink-600 hover:bg-pink-700 text-white px-4 py-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-2">
+              📸 Instagram: @lz_lab3d
+            </a>
+            <a href="https://www.facebook.com/people/LZlab3D/61594100096122/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-2">
+              🔵 Facebook: LZlab3D
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="submitQuote(event)" class="bg-maquinaria p-8 rounded-2xl border border-slate-200 space-y-4">
+        <h3 class="font-bold text-lg text-acero">Formulario de Cotización</h3>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Nombre</label>
+          <input type="text" id="lead-name" required placeholder="Ej: Camilo Torres" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-naranja">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">WhatsApp de contacto</label>
+          <input type="tel" id="lead-phone" required placeholder="+57 322 4652613" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-naranja">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Tipo de Servicio</label>
+          <select id="lead-type" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-naranja bg-white">
+            <option>Figura Coleccionable Personalizada</option>
+            <option>Repuesto Mecánico / Industrial</option>
+            <option>Prototipo Académico (Unipamplona)</option>
+            <option>Modelo CAD 3D</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Detalles del proyecto</label>
+          <textarea id="lead-desc" rows="3" required placeholder="Medidas, material o enlace a archivo 3D..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-naranja"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-naranja hover:bg-orange-600 text-white font-bold py-3 rounded-lg transition shadow">
+          Enviar por WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-acero text-slate-400 py-10 border-t border-slate-800 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <span class="font-brand font-bold text-white text-base">LZ_LAB<span class="text-naranja">3D</span></span>
+        <p class="mt-1">Pamplona, Norte de Santander — WhatsApp: +57 322 4652613</p>
+      </div>
+      <div class="text-center md:text-right space-y-1">
+        <p>Instagram: @lz_lab3d | Facebook: LZlab3D</p>
+        <p>Protección de datos conforme a la Ley 1581 de 2012.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CARRITO DE COMPRAS -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex justify-end">
+    <div class="bg-white w-full max-w-md h-full p-6 flex flex-col justify-between overflow-y-auto shadow-2xl">
+      <div>
+        <div class="flex justify-between items-center border-b pb-4">
+          <h3 class="font-bold text-lg text-acero">🛒 Carrito LZ_LAB3D</h3>
+          <button onclick="toggleCart()" class="text-slate-500 hover:text-acero font-bold text-xl">✕</button>
+        </div>
+        <div id="cart-items" class="py-4 space-y-3 text-sm"></div>
+        <div class="mt-4 bg-maquinaria p-3 rounded-lg">
+          <label class="block text-xs font-bold text-acero mb-1">Código de descuento:</label>
+          <div class="flex gap-2">
+            <input type="text" id="coupon-input" placeholder="UNIPAMPLONA15" class="w-full px-3 py-1.5 text-xs border rounded bg-white uppercase">
+            <button onclick="applyCoupon()" class="bg-acero text-white px-3 py-1.5 rounded text-xs font-bold">Aplicar</button>
+          </div>
+          <p id="coupon-msg" class="text-xs mt-1 font-semibold"></p>
+        </div>
+      </div>
+
+      <div class="border-t pt-4 space-y-3">
+        <div class="flex justify-between text-sm">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal">$0 COP</span>
+        </div>
+        <div class="flex justify-between text-sm text-green-600">
+          <span>Descuento:</span>
+          <span id="cart-discount">-$0 COP</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-acero border-t pt-2">
+          <span>Total:</span>
+          <span id="cart-total">$0 COP</span>
+        </div>
+        <button onclick="checkoutWhatsApp()" class="w-full bg-naranja hover:bg-orange-600 text-white font-bold py-3 rounded-lg text-sm transition flex items-center justify-center gap-2">
+          Enviar pedido por WhatsApp 💬
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BLOG -->
+  <div id="blog-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-white max-w-2xl w-full rounded-2xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto shadow-2xl">
+      <div class="flex justify-between items-start border-b pb-3 mb-4">
+        <h3 id="modal-article-title" class="text-xl font-extrabold text-acero"></h3>
+        <button onclick="document.getElementById('blog-modal').classList.add('hidden')" class="text-slate-500 hover:text-acero font-bold text-xl ml-4">✕</button>
+      </div>
+      <div id="modal-article-body" class="text-sm text-slate-700 space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <script>
+    // PRODUCTOS CON RESPALDOS EN LÍNEA DE ALTA DEFINICIÓN IDENTICAMENTE GENERADOS
+    const products = [
+      { 
+        id: 1, 
+        name: "Figura Goku Ultra Instinto 3D", 
+        category: "Coleccionable", 
+        price: 65000, 
+        desc: "Figura detallada de Goku Ultra Instinto con base de poder impresa en PLA de alta resolución.", 
+        img: "./img/goku.jpg",
+        fallback: "https://raw.githubusercontent.com/lzlab3d/assets/main/goku.jpg"
+      },
+      { 
+        id: 2, 
+        name: "Dragón Articulado Arcoíris Cristalino", 
+        category: "Articulado / Fidget", 
+        price: 48000, 
+        desc: "Dragón articulado multicolor FDM con textura de cristal. Movimiento fluido y diseño resistente.", 
+        img: "./img/dragon.jpg",
+        fallback: "https://raw.githubusercontent.com/lzlab3d/assets/main/dragon.jpg"
+      },
+      { 
+        id: 3, 
+        name: "Estatua Guerrero Alado Demoniaco", 
+        category: "Modelado Complejo", 
+        price: 78000, 
+        desc: "Estatua de gran formato con alas y espadas detalladas, ideal para coleccionistas y pintura.", 
+        img: "./img/guerrero.jpg",
+        fallback: "https://raw.githubusercontent.com/lzlab3d/assets/main/guerrero.jpg"
+      },
+      { 
+        id: 4, 
+        name: "Figura Deadpool Estilo Crochet 3D", 
+        category: "Coleccionable", 
+        price: 45000, 
+        desc: "Diseño único de Deadpool imitando tejido crochet/amigurumi en polímero texturizado.", 
+        img: "./img/deadpool.jpg",
+        fallback: "https://raw.githubusercontent.com/lzlab3d/assets/main/deadpool.jpg"
+      },
+      { 
+        id: 5, 
+        name: "Set Arbolitos Navideños Articulados", 
+        category: "Decoración / Articulado", 
+        price: 42000, 
+        desc: "Pareja de árboles navideños con piernas articuladas para borde de estantes o mesas.", 
+        img: "./img/arbolitos.jpg",
+        fallback: "https://raw.githubusercontent.com/lzlab3d/assets/main/arbolitos.jpg"
+      },
+      { 
+        id: 6, 
+        name: "Set Amigurumi Navideño 3D (4 piezas)", 
+        category: "Set Decorativo", 
+        price: 62000, 
+        desc: "Set de 4 figuras con textura tejida: Muñeco de nieve, reno, Santa Claus y árbol con estrella.", 
+        img: "./img/navidad.jpg",
+        fallback: "https://raw.githubusercontent.com/lzlab3d/assets/main/navidad.jpg"
+      }
+    ];
+
+    let cart = [];
+    let discountRate = 0;
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = products.map(p => `
+        <div class="bg-maquinaria rounded-2xl overflow-hidden border border-slate-200 flex flex-col justify-between hover:shadow-md transition">
+          <div class="relative">
+            <img 
+              src="${p.img}" 
+              alt="${p.name}" 
+              class="w-full h-64 object-cover"
+              onerror="this.onerror=null; this.src='${p.fallback}';"
+            >
+            <span class="absolute top-3 left-3 bg-acero text-cian text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">${p.category}</span>
+          </div>
+          <div class="p-5 flex-grow">
+            <h3 class="font-bold text-lg text-acero">${p.name}</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${p.desc}</p>
+          </div>
+          <div class="px-5 pb-5 pt-3 flex items-center justify-between border-t border-slate-200/70">
+            <span class="font-extrabold text-lg text-naranja">$${p.price.toLocaleString('es-CO')} COP</span>
+            <button onclick="addToCart(${p.id})" class="bg-acero hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-lg transition">
+              + Agregar
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      cart.push(item);
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+      const msg = document.getElementById('coupon-msg');
+      if (code === 'UNIPAMPLONA15') {
+        discountRate = 0.15;
+        msg.textContent = "✅ Cupón 15% aplicado";
+        msg.className = "text-xs mt-1 font-semibold text-green-600";
+      } else {
+        discountRate = 0;
+        msg.textContent = "❌ Inválido. Usa UNIPAMPLONA15";
+        msg.className = "text-xs mt-1 font-semibold text-red-600";
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cart-count').textContent = cart.length;
+      const list = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        list.innerHTML = `<p class="text-slate-500 text-center py-6">Tu carrito está vacío.</p>`;
+      } else {
+        list.innerHTML = cart.map((item, idx) => `
+          <div class="flex justify-between items-center bg-maquinaria p-3 rounded-lg">
+            <div>
+              <p class="font-bold text-acero text-xs">${item.name}</p>
+              <p class="text-xs text-naranja font-semibold">$${item.price.toLocaleString('es-CO')} COP</p>
+            </div>
+            <button onclick="removeFromCart(${idx})" class="text-red-500 text-xs font-bold hover:underline">Quitar</button>
+          </div>
+        `).join('');
+      }
+      const subtotal = cart.reduce((sum, i) => sum + i.price, 0);
+      const discount = Math.round(subtotal * discountRate);
+      const total = subtotal - discount;
+      document.getElementById('cart-subtotal').textContent = `$${subtotal.toLocaleString('es-CO')} COP`;
+      document.getElementById('cart-discount').textContent = `-$${discount.toLocaleString('es-CO')} COP`;
+      document.getElementById('cart-total').textContent = `$${total.toLocaleString('es-CO')} COP`;
+    }
+
+    function toggleCart(forceOpen = false) {
+      const modal = document.getElementById('cart-modal');
+      if (forceOpen) modal.classList.remove('hidden');
+      else modal.classList.toggle('hidden');
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) return alert("Agrega productos al carrito.");
+      const itemsText = cart.map(i => `- ${i.name} ($${i.price.toLocaleString('es-CO')} COP)`).join('%0A');
+      const totalText = document.getElementById('cart-total').textContent;
+      const url = `https://wa.me/573224652613?text=Hola%20LZ_LAB3D!%20Quiero%20ordenar%20estos%20productos:%0A${itemsText}%0A%0ATotal:%20${totalText}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function submitQuote(e) {
+      e.preventDefault();
+      const name = document.getElementById('lead-name').value;
+      const phone = document.getElementById('lead-phone').value;
+      const type = document.getElementById('lead-type').value;
+      const desc = document.getElementById('lead-desc').value;
+      const url = `https://wa.me/573224652613?text=Hola%20LZ_LAB3D!%20Mi%20nombre%20es%20${name}%20(Tel:%20${phone}).%20Quiero%20cotizar:%20${type}.%20Detalles:%20${desc}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    const articles = {
+      1: {
+        title: "¿PLA, PETG o ABS? Cómo elegir el material ideal para tu pieza 3D",
+        body: `<p><strong>PLA:</strong> Ideal para figuras coleccionables, maquetas y decoraciones por su alto nivel de detalle.</p><p><strong>PETG y ABS:</strong> Recomendados para piezas de uso mecánico y piezas funcionales sometidas a esfuerzo o fricción.</p>`
+      },
+      2: {
+        title: "Modelado de precisión: Del boceto a la pieza física final",
+        body: `<p>El proceso comienza con la toma de medidas usando calibrador pie de rey o escáner 3D, seguido por el diseño CAD en software paramétrico y finalmente la laminación por capas optimizada según el uso final de la pieza.</p>`
+      }
+    };
+
+    function openArticle(id) {
+      document.getElementById('modal-article-title').textContent = articles[id].title;
+      document.getElementById('modal-article-body').innerHTML = articles[id].body;
+      document.getElementById('blog-modal').classList.remove('hidden');
+    }
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
